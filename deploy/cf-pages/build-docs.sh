@@ -42,6 +42,15 @@ mkdir -p docs/developers
 cp -a .agents/docs/. docs/developers/
 rm -rf docs/developers/screens
 
+# The repo-root `functions/` dir belongs to the SPA Pages project
+# (cauce.fyi): its handlers proxy /api/*, /mcp, /health to API_ORIGIN.
+# Pages compiles that dir for every Pages project built from this repo,
+# so on the docs project those routes ran with API_ORIGIN unset and
+# answered "error code: 1101" instead of serving docs. The docs site is
+# static and needs no functions, so drop the dir before the build: the
+# Pages compiler then has nothing to bundle for this project.
+rm -rf functions
+
 # Versioned doc trees: current (docs/) plus archived trees under
 # docs-versions/<id>/ staged from git tags. docmd renders each into its
 # own tree and ships a version selector switching between them. If any
