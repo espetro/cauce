@@ -9,6 +9,7 @@ Developer-facing internals (builds, UI specs, architecture) live under **Develop
 ## Where to start
 
 - **[Install](install/)**: release binary or `cargo install`, then `cauce serve`.
+- **[HTTP API](api/)**: the JSON surface: search, answers, cache, engines, and the error codes.
 - **[Agents](agents/)**: point Claude Code, Hermes, or any MCP client at `/mcp`.
 - **[Deploy](deploy/)**: VPS, Cloudflare Pages + tunnel, Docker, Lambda, WASM / Serverless, and sizing.
 - **[Threads](threads/)**: saved follow-up conversations and the `/api/threads` endpoints.
