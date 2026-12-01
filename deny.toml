@@ -11,7 +11,12 @@ all-features = false
 
 [advisories]
 # Defaults: check the RustSec advisory database.
-ignore = []
+#
+# RUSTSEC-2026-0543 (chrono unmaintained, INFO, no patched version): chrono
+# is a direct dependency of cauce-core/agent/engines/server/store-sqlite;
+# the jiff migration is tracked separately. Revisit when chrono publishes
+# a maintained release or the migration lands.
+ignore = ["RUSTSEC-2026-0543"]
 
 [bans]
 # Defaults. No duplicate-version or crate bans yet.
