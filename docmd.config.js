@@ -27,8 +27,15 @@ module.exports = {
     // Versioned doc trees. `current` is the source of truth for this
     // release (docs/); archived trees live in docs-versions/<id>/ and
     // are staged in by deploy/cf-pages/build-docs.sh from git tags.
+    //
+    // `all` MUST list the current version too: docmd only renders the
+    // trees named in `all`, and `current` is matched against `all` by
+    // id. A `current` id absent from `all` means the current tree is
+    // never built — the site comes up with the archived versions only
+    // and the root URL 404s (that was the docs.cauce.fyi outage).
     current: "0.9",
     all: [
+      { id: "0.9", dir: "docs", label: "v0.9 (Latest)" },
       { id: "0.8", dir: "docs-versions/0.8", label: "v0.8.1" },
     ],
   },
