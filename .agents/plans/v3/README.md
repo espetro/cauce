@@ -16,6 +16,7 @@ wave is one issue, one branch, one PR.
 | W6 | `wave-6-postgres-and-multi-instance.md` | 7 | 12-15 to 12-28 | P2 | conformance suite green on SQLite, parameterised for a second impl (1 step) |
 | W7 | `wave-7-ai-ux.md` | 8 | — | P1 | first-class AI mode entry + SERP Search Assist + visible confidence + threads (4 steps) |
 | W8 | `wave-8-gemini-ux.md` | 9 | 10-30 to 11-14 | P1 | server threads + SPA hydration (follow-up bug fixed), conversation shell, sources panel, minimal results + nav (9 steps, EPIC #315) |
+| W10 | `wave-10-dev-speed-and-extensibility.md` | — (target 2026-12-29) | 12-29 to 01-11 | P1 | warm check < 15s after leaf edit; runtime Registry + exec v3 + WASM plugin seam (7 steps, EPIC #343) |
 | — | `ts-migration.md` | — | — | P1 | web frontend at TS level (b): strict `tsc` gate + rolldown; 3 issues #212/#213/#214 |
 | later | `later/*.md` | none | none | P3 | stubs only; not v3.0 |
 
@@ -40,6 +41,8 @@ W4 ─► W7 (AI-mode UX: entry points, SERP assist, confidence surfacing, threa
        W4 answer loop + SSE, independent of W6)
 W7 ─► W8 (Gemini-class UX: server threads + hydration fix the W7-04 client-owned-thread
        caveat; UX-01 thread store is the root, the rest are UI layers on it)
+W10-01 ─► W10-02 ─► W10-03 ─► W10-04 ─┬─► W10-05 ─┐
+                                      └─► W10-06 ─┴─► W10-07
 ```
 
 Rule: a step whose dependencies are not `Completed` on the board is not picked up. If you
