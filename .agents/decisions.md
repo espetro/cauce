@@ -158,3 +158,15 @@ rather than editing it away.
   run-scoped context), reduced to observe-only — nothing today needs to veto or rewrite the
   loop's course, so hooks cannot change behavior by construction. `AnswerLoop::new` installs
   `TracingObserver` for the exact pre-extraction span/warn surface. (#230) — 2026-09-28
+- **Stay on Rust; fix dev speed by splitting `cauce-core` and add a versioned plugin seam
+  instead of migrating languages.** Assessed `pyscriptc` (v0.10.0) and `scriptc` (v0.5.1)
+  on 2026-12-10 (`.agents/notes/2026-12-10-language-migration-assessment.md`): `pyscriptc`
+  refuses decorator-routed HTTP, dynamic registries and `ssl`; `scriptc` has partial
+  streams/http2, no runtime `dlopen`, and unmerged npm-ecosystem PRs. Measured Rust pain is
+  compile/link time (53.6s warm check after touching `cauce-core`, 1m55s for 126 unit tests
+  that run in 0.49s), driven by `cauce-core` being 48% of workspace LoC with cyclic
+  dev-deps on `cauce-agent`/`cauce-engines`. Extensibility gaps are compile-time enum
+  matches (`AiProtocol`, `EngineKind`), unregistered `Store`/`ChatProvider`/`ToolExecutor`
+  traits, and static MCP/discovery tables — not Rust itself. Plan:
+  `.agents/plans/2026-12-13-dev-speed-and-extensibility.md` + `v3/wave-10-dev-speed-and-extensibility.md`
+  (W10-01..W10-07). — 2026-12-13
